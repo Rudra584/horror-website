@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Haunted Realm — Horror Movies & Books</title>
+  <link rel="stylesheet" href="horror_website.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="whisper-stream"></div>
+
+  <!-- Atmosphere layers -->
+  <div id="fog"></div>
+  <div id="ghost-layer"></div>
+  <div id="blood-layer"></div>
+  <div id="whisper-layer"></div>
+
+  <!-- Audio (auto starts after a short delay and on first interaction) -->
+  <audio id="audio-heartbeat" src="assets/heartbeat.mp3" loop></audio>
+  <audio id="audio-whisper"   src="assets/background.mp3"></audio>
+  <audio id="audio-scream"    src="assets/scream.mp3"></audio>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <h1 class="title neon-flicker">Haunted Realm</h1>
+      <p class="subtitle">Horror Movies & Books</p>
+      <a href="#movies" class="cta">Enter the Darkness</a>
+    </div>
+  </header>
+  
+  <!-- Search -->
+  <section id="search" class="section search-section">
+    <h2 class="section-title neon-soft">Search the Haunted Realm</h2>
+    <input type="text" id="search-bar" placeholder="Type a horror name... if you dare">
+  </section>
+
+  <!-- Movies -->
+  <section id="movies" class="section">
+    <h2 class="section-title neon-soft">Horror Movies</h2>
+    <div class="grid">
+      <!-- existing 10 movie cards -->
+      <article class="card"
+        data-key="movie-conjuring"
+        data-title="The Conjuring"
+        data-year="2013"
+        data-genre="Supernatural"
+        data-story="🏚️ When the Perron family moves into their farmhouse, strange events unfold—doors creak, shadows move, and whispers echo in the dark. 👀 Desperate and terrified, they call Ed & Lorraine Warren to uncover the truth. What seems like a haunting soon reveals something far more sinister… 😈 Evil doesn’t just visit their home—it wants to stay forever. 🕯️">
+        <img src="assets/conjuring.jpg" alt="The Conjuring" />
+        <h3>The Conjuring</h3>
+      </article>
+
+      <article class="card" data-key="movie-insidious" data-title="Insidious" data-year="2010" data-genre="Supernatural"
+        data-story="🌌 A family moves into a new home, but their joy shatters when their young son suddenly falls into a mysterious coma. 👁️ As strange visions and terrifying shadows close in, they realize something far more sinister is at play. 🔮 His soul has wandered into a dark realm known as The Further, where restless spirits and unspeakable evil await. 💀 And now, that darkness is reaching out… desperate to enter their world.">
+        <img src="assets/incidious.jpg" alt="Insidious" />
+        <h3>Insidious</h3>
+      </article>
+
+      <article class="card" data-key="movie-hereditary" data-title="Hereditary" data-year="2018" data-genre="Psychological"
+        data-story="🏚️ After the death of their secretive grandmother, the Graham family begins to unravel terrifying truths about their ancestry. 🕯️ Shadows of grief twist into something far more sinister, as strange rituals and disturbing visions haunt their lives. 👁️ What begins as mourning soon spirals into a nightmare of possession, curses, and a legacy soaked in blood. 💀 Evil doesn’t just follow this family—it’s in their very bloodline.">
+        <img src="assets/hereditary.jpg" alt="Hereditary" />
+        <h3>Hereditary</h3>
+      </article>
+
+      <article class="card" data-key="movie-it" data-title="IT" data-year="2017" data-genre="Supernatural"
+        data-story="🎈 In the quiet town of Derry, children begin to vanish, leaving behind only whispers of a lurking evil. 🕯️ A shape-shifting creature, taking the form of a clown named Pennywise, feeds on their deepest fears. 👁️ As a group of kids known as The Losers’ Club uncover the dark secret beneath their town, they realize the terror is far older—and far hungrier—than they imagined. 💀 In Derry, fear doesn’t just haunt you… it devours you.">
+        <img src="assets/it.webp" alt="IT" />
+        <h3>IT</h3>
+      </article>
+
+      <article class="card" data-key="movie-ring" data-title="The Ring" data-year="2002" data-genre="Supernatural"
+        data-story="📼 A mysterious videotape surfaces, filled with unsettling images that chill the soul. 👁️ Those who dare to watch it receive a chilling phone call, whispering the same words—“seven days.” 🕯️ As the curse spreads, death follows in twisted and horrifying ways. 💀 And from the shadows, a vengeful spirit crawls closer, desperate to claim her next victim.">
+        <img src="assets/ring.jpg" alt="The Ring" />
+        <h3>The Ring</h3>
+      </article>
+
+      <article class="card" data-key="movie-exorcist" data-title="The Exorcist" data-year="1973" data-genre="Possession"
+        data-story="👧 When a young girl begins to act in horrifying and unexplainable ways, her mother turns to doctors for answers—but finds none. 👁️ As the darkness within her grows stronger, it becomes clear that something far more sinister has taken hold. 🕯️ Desperate, two priests are called to confront the evil, leading to one of the most chilling battles between faith and possession. 💀 In this house, innocence is lost… and the devil demands a soul.">
+        <img src="assets/exorcist.jpg" alt="The Exorcist" />
+        <h3>The Exorcist</h3>
+      </article>
+
+      <article class="card" data-key="movie-sinister" data-title="Sinister" data-year="2012" data-genre="Occult"
+        data-story="📽️ A true-crime writer moves his family into a new house, only to discover a box of disturbing home movies left behind. 👁️ Each reel reveals gruesome murders linked to a dark and ancient entity. 🕯️ As he digs deeper, the shadows in the house grow stronger, whispering and watching with every step. 💀 What he thought was research becomes a curse… and the evil has already chosen its next victim.">
+        <img src="assets/sinister.jpg" alt="Sinister" />
+        <h3>Sinister</h3>
+      </article>
+
+      <article class="card" data-key="movie-paranormal" data-title="Paranormal Activity" data-year="2007" data-genre="Found Footage"
+        data-story="📹 A young couple sets up cameras around their home to capture strange disturbances that haunt them at night. 👁️ What begins as small, eerie noises quickly escalates into terrifying encounters no one can explain. 🕯️ Each recording reveals a presence darker and more violent than they ever imagined. 💀 Evil doesn’t just watch from the shadows—it lives in their home, and it’s getting closer.">
+        <img src="assets/pa.jpg" alt="Paranormal Activity" />
+        <h3>Paranormal Activity</h3>
+      </article>
+
+      <article class="card" data-key="movie-quietplace" data-title="A Quiet Place" data-year="2018" data-genre="Creature"
+        data-story="🌌 In a world overrun by terrifying creatures that hunt by sound, silence is the only way to survive. 🤫 A family lives in constant fear, every step and every breath a deadly risk. 👁️ Even the faintest whisper could bring unimaginable horror crashing down upon them. 💀 In this place, silence isn’t peace—it’s the only thing keeping them alive.">
+        <img src="assets/quietplace.jpg" alt="A Quiet Place" />
+        <h3>A Quiet Place</h3>
+      </article>
+
+      <article class="card" data-key="movie-nun" data-title="The Nun" data-year="2018" data-genre="Supernatural"
+        data-story="⛪ When a young nun takes her own life in a remote Romanian abbey, the Vatican sends a priest and a novice to investigate. 🕯️ What they uncover is a dark secret buried deep within the monastery’s walls. 👁️ An ancient demon in the form of a terrifying nun lurks in the shadows, feeding on fear and faith alike. 💀 In this holy place, the line between sanctuary and damnation is shattered forever.">
+        <img src="assets/nun.jpg" alt="The Nun" />
+        <h3>The Nun</h3>
+      </article>
+
+      <!-- NEW: Movie 11 -->
+      <article class="card" data-key="movie-us" data-title="Us" data-year="2019" data-genre="Psychological"
+        data-story="🌌 A family’s peaceful vacation turns into a nightmare when they are confronted by terrifying strangers who look exactly like them. 👁️ These doppelgängers, known as the Tethered, emerge from the shadows with violent intent. 🕯️ As night falls, the family realizes they’re not alone—the uprising has only just begun. 💀 Sometimes, the scariest enemy isn’t a monster at all… it’s yourself.">
+        <img src="assets/us.jpeg" alt="Us" />
+        <h3>Us</h3>
+      </article>
+
+      <!-- NEW: Movie 12 -->
+      <article class="card" data-key="movie-midsommar" data-title="Midsommar" data-year="2019" data-genre="Folk Horror"
+        data-story="🌼 A grieving couple joins friends on a trip to a remote Swedish village, where the locals prepare for a once-in-a-lifetime midsummer festival. ☀️ What begins as a bright and welcoming celebration slowly twists into something far more disturbing. 👁️ Behind the flowers and smiles lies ritual, sacrifice, and a cult devoted to terrifying traditions. 💀 In the endless daylight, darkness still finds a way to bloom.">
+        <img src="assets/mid.jpg" alt="Midsommar" />
+        <h3>Midsommar</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Books -->
+  <section id="books" class="section">
+    <h2 class="section-title neon-soft">Horror Books</h2>
+    <div class="grid">
+      <!-- existing 10 book cards -->
+      <article class="card" data-key="book-dracula" data-title="Dracula" data-year="1897" data-genre="Gothic"
+        data-story="🦇 In the dark corners of Transylvania, Count Dracula lurks, a centuries-old vampire craving blood and power. 🕯️ Jonathan Harker’s journey to the Count’s castle quickly turns into a fight for survival against a cunning and immortal evil. 👁️ As Dracula’s influence spreads, London becomes a hunting ground, and no one is safe from the shadows. 💀 Fear bites deeper than fangs… and evil never sleeps.">
+        <img src="assets/dracula.jpg" alt="Dracula" />
+        <h3>Dracula</h3>
+      </article>
+
+      <article class="card" data-key="book-frankenstein" data-title="Frankenstein" data-year="1818" data-genre="Gothic"
+        data-story="Dr. Victor Frankenstein’s obsession with creating life leads him to bring a being stitched from corpses into existence. 🕯️ But his creation is not the perfect man he imagined—it is a monstrous figure, tormented and vengeful. 👁️ As it seeks revenge on its creator, death and despair follow wherever it goes. 💀 In the pursuit of playing God, Victor unleashes a horror that cannot be contained.">
+        <img src="assets/Frankenstein.png" alt="Frankenstein" />
+        <h3>Frankenstein</h3>
+      </article>
+
+      <article class="card" data-key="book-shining" data-title="The Shining" data-year="1977" data-genre="Psychological"
+        data-story="🏨 The Overlook Hotel stands isolated in the snowy mountains, hiding dark secrets and restless spirits. 🕯️ Jack Torrance takes a job as its winter caretaker, but the hotel’s sinister presence begins to twist his mind. 👁️ As hallucinations and terrifying visions take hold, his family becomes trapped in a nightmare they can’t escape. 💀 In this place, the walls remember… and evil never forgets.">
+        <img src="assets/shining.png" alt="The Shining" />
+        <h3>The Shining</h3>
+      </article>
+
+      <article class="card" data-key="book-it" data-title="IT (Novel)" data-year="1986" data-genre="Supernatural"
+        data-story="🎈 In the town of Derry, children begin to disappear, taken by a shape-shifting entity that feeds on fear. 🕯️ Known as Pennywise the Dancing Clown, it lurks in sewers and shadows, preying on the town’s darkest secrets. 👁️ A group of friends, bound by childhood memories, must face the horror they thought was long buried. 💀 In Derry, fear is alive… and it never forgets.">
+        <img src="assets/it_novel.jpg" alt="IT (Novel)" />
+        <h3>IT</h3>
+      </article>
+
+      <article class="card" data-key="book-petsematary" data-title="Pet Sematary" data-year="1983" data-genre="Supernatural"
+        data-story="🪦 When Louis Creed and his family move to a new home near a mysterious pet cemetery, tragedy soon strikes. 🕯️ The cemetery holds a dark secret—those buried there don’t stay dead, and what returns is far from human. 👁️ As grief turns to obsession, the line between life and death blurs, unleashing horrors no one could imagine. 💀 In this place, love and loss become twisted… and death has its own cruel plan.">
+        <img src="assets/pet.png" alt="Pet Sematary" />
+        <h3>Pet Sematary</h3>
+      </article>
+
+      <article class="card" data-key="book-exorcist" data-title="The Exorcist (Novel)" data-year="1971" data-genre="Possession"
+        data-story="👧 When young Regan begins behaving in terrifying and unnatural ways, her mother is desperate for answers. 🕯️ Doctors fail, and soon the true horror becomes clear—something evil has possessed her. 👁️ Two priests are called to confront the darkness, leading to a battle of faith, fear, and the supernatural. 💀 In this story, innocence is under siege… and the devil is relentless.">
+        <img src="assets/exorcist_novel.jpg" alt="The Exorcist (Novel)" />
+        <h3>The Exorcist</h3>
+      </article>
+
+      <article class="card" data-key="book-hillhouse" data-title="The Haunting of Hill House" data-year="1959" data-genre="Gothic"
+        data-story="🏚️ Hill House stands abandoned, its walls whispering secrets of those who entered before. 🕯️ When a group of people gathers to study the supernatural, they soon discover that the house itself is alive, feeding on their fears. 👁️ Strange sounds, shadows, and visions haunt them, blurring the line between reality and terror. 💀 In Hill House, the past never dies… and neither does the horror.">
+        <img src="assets/haunting.jpeg" alt="The Haunting of Hill House" />
+        <h3>Haunting of Hill House</h3>
+      </article>
+
+      <article class="card" data-key="book-coraline" data-title="Coraline" data-year="2002" data-genre="Dark Fantasy"
+        data-story="🕯️ Coraline discovers a hidden door in her new home that leads to a parallel world—almost perfect, yet eerily twisted. 👁️ The Other Mother, with her button eyes and sinister intentions, lures Coraline deeper into a trap. 🕷️ As the line between the real world and this dark mirror blurs, Coraline must summon courage to escape. 💀 In this world, curiosity can be deadly… and things are never as they seem.">
+        <img src="assets/coraline.jpeg" alt="Coraline" />
+        <h3>Coraline</h3>
+      </article>
+
+      <article class="card" data-key="book-birdbox" data-title="Bird Box" data-year="2014" data-genre="Apocalyptic"
+        data-story="🌊 A mysterious force drives people to deadly madness when seen, leaving survivors blindfolded to stay alive. 🕯️ Malorie and her children must navigate a world where sight itself is a weapon, and every shadow hides a threat. 👁️ The journey is terrifying, filled with unseen horrors and relentless danger. 💀 In this world, what you don’t see can kill you… and nothing is safe.">
+        <img src="assets/birdbox.jpeg" alt="Bird Box" />
+        <h3>Bird Box</h3>
+      </article>
+
+      <article class="card" data-key="book-houseofleaves" data-title="House of Leaves" data-year="2000" data-genre="Experimental"
+        data-story="🏚️ When a family moves into a new home, they discover that its interior is impossibly larger than its exterior. 🕯️ Hallways stretch and shift, defying logic, while dark corners hide secrets that threaten sanity. 👁️ As they explore the labyrinth within, reality begins to unravel, and the house itself seems alive. 💀 In this story, fear is not just felt… it is a space you can get lost in forever.">
+        <img src="assets/houseofleaves.jpeg" alt="House of Leaves" />
+        <h3>House of Leaves</h3>
+      </article>
+
+      <!-- NEW: Book 11 -->
+      <article class="card" data-key="book-silentpatient" data-title="The Silent Patient" data-year="2019" data-genre="Psychological Thriller"
+        data-story="🤐 Alicia Berenson’s life seems perfect—until she inexplicably shoots her husband and never speaks another word. 🕯️ Her silence hides dark secrets, and the mystery of her mind becomes an obsession for those trying to uncover the truth. 👁️ As the layers of her psyche are peeled back, shocking revelations emerge, twisting reality and trust. 💀 In this tale, the quietest voices often carry the most dangerous truths.">
+        <img src="assets/silentPatient.jpeg" alt="The Silent Patient" />
+        <h3>The Silent Patient</h3>
+      </article>
+
+      <!-- NEW: Book 12 -->
+      <article class="card" data-key="book-mexicangothic" data-title="Mexican Gothic" data-year="2020" data-genre="Gothic Horror"
+        data-story="🏚️ When Noemí Taboada travels to a remote mansion in the Mexican countryside, she expects an inheritance—but finds something far more sinister. 🕯️ The house holds dark secrets, twisted family rituals, and a presence that seeps into every corner. 👁️ As she uncovers horrors hidden for generations, Noemí realizes the true danger is not just the house… it’s the blood that runs through it. 💀 In this story, evil wears a familiar face, but its intentions are deadly.">
+        <img src="assets/mexican.jpeg" alt="Mexican Gothic" />
+        <h3>Mexican Gothic</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Legends -->
+  <section id="legends" class="section">
+    <h2 class="section-title neon-soft">Urban Legends</h2>
+    <div class="grid">
+      <article class="card" data-key="legend-bloodymary" data-title="Bloody Mary"
+        data-year="Folklore" data-genre="Paranormal"
+        data-story="🪞 In the dark, if you chant her name three times in front of a mirror, Bloody Mary is said to appear. 🕯️ Her pale face and hollow eyes haunt those who dare to summon her, reflecting your deepest fears back at you. 👁️ Legends say she drags the curious into the mirror, never to be seen again. 💀 In the shadows of candlelight, some dare to call her… but few survive the gaze.">
+        <img src="assets/bloodymary.jpeg" alt="Bloody Mary" />
+        <h3>Bloody Mary</h3>
+      </article>
+
+      <article class="card" data-key="legend-slenderman" data-title="Slender Man"
+        data-year="2009" data-genre="Creepypasta"
+        data-story="🌲 Tall, faceless, and impossibly thin, Slender Man lurks in the shadows of forests and abandoned places. 🕯️ He watches silently, preying on those who wander too close, pulling them into nightmares they cannot escape. 👁️ Whispers and shadows follow his victims, blurring the line between reality and fear. 💀 In the dark, he doesn’t just appear… he claims.">
+        <img src="assets/slenderman.jpeg" alt="Slender Man" />
+        <h3>Slender Man</h3>
+      </article>
+
+      <article class="card" data-key="legend-lallorona" data-title="La Llorona"
+        data-year="Folklore" data-genre="Paranormal"
+        data-story="🌊 By night, the mournful wails of La Llorona echo along rivers and lakes, searching for the children she lost. 🕯️ Legends say her ghostly figure drifts near the water, her eyes hollow and her cries chilling to the bone. 👁️ Those who hear her lament are warned—she doesn’t just mourn… she takes. 💀 In the darkness, her sorrow becomes terror, and her grief can claim the living.">
+        <img src="assets/lalorona.jpeg" alt="La Llorona" />
+        <h3>La Llorona</h3>
+      </article>
+
+      <!-- NEW: Legend -->
+      <article class="card" data-key="legend-kuchisake" data-title="Kuchisake-onna"
+        data-year="Japanese Folklore" data-genre="Paranormal"
+        data-story="😷 A woman with a slit mouth and a surgical mask roams the streets at night, asking unsuspecting victims, “Am I beautiful?” 🕯️ Those who answer wrong—or hesitate—meet a gruesome fate, as her rage and curse are unstoppable. 👁️ Legends say her spirit never rests, haunting alleys and dark corners, seeking revenge for her disfigurement. 💀 In the shadows, even a simple question can turn deadly.">
+        <img src="assets/onna.jpeg" alt="Kuchisake-onna" />
+        <h3>Kuchisake-onna</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Cursed Objects -->
+  <section id="objects" class="section">
+    <h2 class="section-title neon-soft">Cursed Objects</h2>
+    <div class="grid">
+      <article class="card" data-key="object-annabelle" data-title="Annabelle Doll"
+        data-year="1970s" data-genre="Haunted Doll"
+        data-story="🧸 The innocent-looking doll hides a sinister presence, feeding on fear and chaos wherever it goes. 🕯️ Its eyes seem to follow you, and those who own it report strange accidents, whispers, and terrifying visions. 👁️ Legends say Annabelle is more than a toy—she is a vessel for something evil, waiting for the next soul to torment. 💀 In her presence, even the bravest hearts feel a chilling dread.">
+        <img src="assets/annabelletoy.jpeg" alt="Annabelle Doll" />
+        <h3>Annabelle Doll</h3>
+      </article>
+
+      <article class="card" data-key="object-mirror" data-title="The Dark Mirror"
+        data-year="Unknown" data-genre="Haunted Mirror"
+        data-story="🪞 This antique mirror doesn’t just reflect your image—it traps it, twisting reality and revealing dark versions of yourself. 🕯️ Those who stare too long report seeing shadows move on their own and whispers coming from the glass. 👁️ Legends say the mirror feeds on fear, slowly consuming the soul of anyone who gazes into it. 💀 In its reflection, nothing is safe… and the darkness waits for you.">
+        <img src="assets/mirror.jpeg" alt="The Dark Mirror" />
+        <h3>The Dark Mirror</h3>
+      </article>
+
+      <article class="card" data-key="object-dybbuk" data-title="Dybbuk Box"
+        data-year="1930s" data-genre="Cursed Box"
+        data-story="📦 An unassuming wine cabinet hides a malevolent spirit known as a dybbuk, bringing misfortune and terror to anyone who owns it. 🕯️ Strange noises, nightmares, and unexplainable accidents follow in its wake. 👁️ Legends say the box traps the spirit inside, but it can influence the world outside, feeding on fear and despair. 💀 In its presence, curiosity becomes a curse… and no one is truly safe.">
+        <img src="assets/dybbuk.jpeg" alt="Dybbuk Box" />
+        <h3>Dybbuk Box</h3>
+      </article>
+
+      <!-- NEW: Cursed Object -->
+      <article class="card" data-key="object-chair" data-title="The Busby Stoop Chair"
+        data-year="1700s" data-genre="Cursed Furniture"
+        data-story="🪑 This ordinary-looking chair hides a dark and deadly history, cursed by the vengeful spirit of Thomas Busby. 🕯️ Legends say anyone who sits in it meets an untimely and mysterious death. 👁️ Its malevolent energy lingers, waiting for the next unsuspecting victim to claim. 💀 In the shadows of a simple chair, evil quietly waits… patient, relentless, and deadly.">
+        <img src="assets/chair.jpeg" alt="The Busby Stoop Chair" />
+        <h3>The Busby Stoop Chair</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Random whispers text surface -->
+  <section id="whispers" class="section slim">
+    <h2 class="section-title neon-soft">They Whisper While You Scroll</h2>
+    <div id="whisper-stream" class="whisper-stream"></div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-panel">
+      <button class="modal-close" aria-label="Close">×</button>
+
+      <header class="modal-header">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-meta" class="modal-meta"></p>
+      </header>
+
+      <div class="modal-body">
+        <p id="modal-story" class="modal-story"></p>
+
+        <div class="rating">
+          <span class="star" data-val="1">★</span>
+          <span class="star" data-val="2">★</span>
+          <span class="star" data-val="3">★</span>
+          <span class="star" data-val="4">★</span>
+          <span class="star" data-val="5">★</span>
+        </div>
+
+        <form id="review-form" class="review-form">
+          <textarea id="review-text" placeholder="whisper your review..." maxlength="400"></textarea>
+          <button type="submit">bleed it in</button>
+        </form>
+
+        <div id="reviews" class="reviews"></div>
+      </div>
+    </div>
+  </div>
+  <section id="contact-them-section" class="section">
+  <h2 class="section-title neon-soft">Contact THEM</h2>
+  <form id="contact-them" class="contact-form">
+    <input type="text" name="name" placeholder="Your name… THEY watch all" required />
+    <input type="email" name="email" placeholder="Your email… THEY see you" required />
+    <textarea name="message" placeholder="Whisper your fear to THEM…" rows="5" required></textarea>
+    <button type="submit" class="scary-submit">SEND TO THEM 💀</button>
+  </form>
+  <div id="spooky-notification" class="spooky-notification"></div>
+</section>
+
+
+    <footer class="footer">
+      <p>© 2025 Haunted Realm — built in fear & red.</p>
+    </footer>
+ 
+    
+<!-- ===== Jumpscare Overlay ===== -->
+<img id="jumpscare" src="assets/jump.jpeg" alt="scary ghost" />
+<audio id="jumpscare-audio" src="assets/girlScream.mp3"></audio>
+<audio id="static-audio" src="assets/scream.mp3"></audio>
+
+
+    <!-- Link your JS file at the very end -->
+    <script src="horror_website.js"></script>
+  </body>
+</html>

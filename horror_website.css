@@ -1,0 +1,589 @@
+/* ===== Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: #000;
+  color: #eee;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url('assets/toppic.jpg'); /* main hero image */
+  background-size: cover;      /* ensures full coverage */
+  background-position: center; /* center the image */
+  background-repeat: no-repeat;
+  background-attachment: scroll; /* makes it static (removes float/parallax) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;            /* prevents any overflow */
+  z-index: 1;                  /* stays behind other layers */
+}
+
+/* Overlay for dark effect */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 2;
+}
+
+/* Inner content (title, subtitle, button) */
+.hero-inner {
+  position: relative;
+  z-index: 3; /* above overlay */
+}
+
+/* Title styling */
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 4rem;
+  color: #ff1c1c;
+  text-shadow: 0 0 15px red, 0 0 40px crimson;
+}
+
+/* Neon flicker effect (optional) */
+.neon-flicker {
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 5px #ff1c1c, 0 0 15px #ff1c1c, 0 0 40px #ff1c1c;
+    color: #ff1c1c;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    color: #330000;
+  }
+}
+
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  font-family: 'Cinzel', serif;
+  font-size: 4rem;
+  color: #ff1c1c;
+  text-shadow: 0 0 15px red, 0 0 40px crimson;
+}
+
+/* Neon Flicker */
+.neon-flicker {
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow: 0 0 5px #ff1c1c, 0 0 15px #ff1c1c, 0 0 40px #ff1c1c;
+    color: #ff1c1c;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+    color: #330000;
+  }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  margin-top: 0.5rem;
+  color: #bbb;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background: #ff1c1c;
+  color: #000;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.cta:hover {
+  background: crimson;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #ff1c1c;
+}
+.neon-soft {
+  text-shadow: 0 0 8px #ff1c1c, 0 0 25px crimson;
+}
+
+/* ===== Cards ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: rgba(20, 20, 20, 0.9);
+  border: 2px solid #330000;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card img {
+  width: 100%;        /* makes image fit the card width */
+  height: 300px;      /* fixed height for all images */
+  object-fit: cover;  /* crops extra parts without stretching */
+  border-radius: 8px; /* optional, same as your cards */
+  display: block;
+}
+
+
+.card h3 {
+  padding: 1rem;
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: #eee;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 25px red;
+}
+
+/* ===== Search ===== */
+.search-section input {
+  display: block;
+  margin: 0 auto;
+  padding: 0.7rem;
+  width: 80%;
+  max-width: 400px;
+  background: #111;
+  border: 2px solid crimson;
+  color: #eee;
+  font-size: 1rem;
+  border-radius: 5px;
+}
+
+/* ===== Modal ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal-panel {
+  background: #111;
+  border: 2px solid #330000;
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 12px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: crimson;
+  cursor: pointer;
+}
+.modal-header {
+  margin-bottom: 1rem;
+}
+.modal-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: #ff1c1c;
+}
+.modal-meta {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+.modal-story {
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+/* Stars */
+.rating {
+  display: flex;
+  gap: 0.3rem;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.star {
+  color: #555;
+  transition: color 0.3s;
+}
+.star.active, .star:hover {
+  color: #ff1c1c;
+}
+
+/* Reviews */
+.review-form {
+  margin-top: 1rem;
+}
+.review-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  background: #111;
+  border: 1px solid crimson;
+  color: #eee;
+  border-radius: 6px;
+}
+.review-form button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: crimson;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.reviews {
+  margin-top: 1rem;
+  border-top: 1px solid #333;
+  padding-top: 0.7rem;
+}
+.reviews p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #ddd;
+}
+
+/* ===== Fog ===== */
+#fog {
+  position: fixed;
+  inset: 0;
+  background: url("assets/fog.png") repeat;
+  opacity: 0.15;
+  animation: fogMove 60s linear infinite;
+  z-index: 1;
+}
+@keyframes fogMove {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 0; }
+}
+
+/* ===== Ghosts ===== */
+#ghost-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ghost {
+  position: absolute;
+  width: 150px;
+  opacity: 0;
+  animation: ghostFloat 10s ease-in-out infinite;
+}
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0); opacity: 0; }
+  20%, 80% { opacity: 1; }
+  50% { transform: translateY(-30px); }
+}
+
+/* ===== Blood Layer ===== */
+#blood-layer {
+  position: fixed;
+  inset: 0;
+  background: url("assets/ghost.jpeg") center/cover no-repeat;
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+#blood-layer.active {
+  opacity: 0.7;
+}
+
+/* ===== Whispers ===== */
+.whisper-stream {
+  font-size: 1rem;
+  color: #ff1c1c;
+  text-align: center;
+  animation: fadeWhisper 5s infinite;
+}
+@keyframes fadeWhisper {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ===== Footer ===== */
+.footer {
+  padding: 2rem;
+  text-align: center;
+  color: #777;
+  font-size: 0.8rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .title { font-size: 2.8rem; }
+  .section-title { font-size: 1.8rem; }
+}
+/* ===== Atmosphere layers ===== */
+#fog, #ghost-layer, #blood-layer, #whisper-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* allows clicks to pass through */
+  z-index: 10; /* on top of content, but adjust if needed */
+}
+
+/* Fog effect */
+#fog {
+  background: rgba(200,200,200,0.1);
+  backdrop-filter: blur(2px);
+  animation: fogMove 60s linear infinite;
+}
+
+@keyframes fogMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Ghost layer */
+#ghost-layer img.ghost {
+  position: absolute;
+  width: 100px;
+  opacity: 0.6;
+  transition: transform 10s linear, opacity 10s linear;
+  z-index: 11;
+}
+
+/* Blood layer */
+#blood-layer.active {
+  background: rgba(200,0,0,0.5);
+  mix-blend-mode: overlay;
+  animation: bloodFlash 0.6s ease;
+  z-index: 12;
+}
+
+@keyframes bloodFlash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Whisper layer (for floating texts) */
+#whisper-layer {
+  pointer-events: none;
+  z-index: 13;
+}
+
+.whisper-text {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+  font-family: 'Cinzel', serif;
+  animation: floatWhisper 10s linear forwards;
+}
+
+@keyframes floatWhisper {
+  0% { transform: translateY(100%); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-20%); opacity: 0; }
+}
+.hero {
+  position: relative;
+  height: 100vh;
+  background-image: url('assets/toppic.jpg'); /* <-- your image name */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Fullscreen jumpscare ghost */
+#jumpscare {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: 9999;
+  opacity: 1;
+  filter: contrast(2) brightness(1.5);
+}
+
+/* Violent flicker */
+@keyframes flicker {
+  0% { opacity: 0.2; filter: brightness(3) contrast(3) hue-rotate(20deg); }
+  10% { opacity: 1; filter: brightness(0.3) contrast(5) hue-rotate(-20deg); }
+  20% { opacity: 0.6; filter: grayscale(1) blur(2px); }
+  30% { opacity: 1; filter: brightness(2) contrast(3); }
+  50% { opacity: 0.3; filter: invert(1) blur(1px); }
+  70% { opacity: 1; filter: brightness(1.2) contrast(4); }
+  90% { opacity: 0.4; filter: saturate(3) hue-rotate(90deg); }
+  100% { opacity: 1; filter: brightness(1) contrast(1); }
+}
+
+body.flicker {
+  animation: flicker 0.15s infinite;
+}
+
+/* Screen shake */
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-30px, 20px); }
+  40% { transform: translate(30px, -20px); }
+  60% { transform: translate(-25px, 15px); }
+  80% { transform: translate(25px, -15px); }
+  100% { transform: translate(0, 0); }
+}
+body.shake {
+  animation: shake 0.6s ease-in-out;
+}
+/* ===== Contact Form Section ===== */
+#contact-them-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #000;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+#contact-them-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #ff0000;
+  text-shadow: 0 0 10px red, 0 0 20px darkred;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px 15px;
+  border: 2px solid #ff0000;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #ff0000;
+  box-shadow: 0 0 15px red;
+}
+
+.scary-submit {
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: darkred;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: bold;
+  transition: 0.3s;
+  box-shadow: 0 0 15px red;
+}
+
+.scary-submit:hover {
+  background: #ff0000;
+  box-shadow: 0 0 30px red, 0 0 60px darkred;
+}
+
+.spooky-notification {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  background: rgba(0,0,0,0.9);
+  color: red;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: 2px solid darkred;
+  border-radius: 10px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+.spooky-notification.show {
+  opacity: 1;
+  pointer-events: auto;
+  top: 40px; /* slide down a bit */
+}
+
+
+/* Flicker & Shake */
+.flicker {
+  animation: flickerAnim 0.15s infinite;
+}
+
+@keyframes flickerAnim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.shake {
+  animation: shakeAnim 0.5s;
+}
+
+@keyframes shakeAnim {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(-5px,5px); }
+  50% { transform: translate(5px,-5px); }
+  75% { transform: translate(-5px,5px); }
+  100% { transform: translate(0,0); }
+}
